@@ -4,7 +4,7 @@
 
 ```
 custom_components/honeywell_modbus/
-├── brand/             Integration icons, taken from the honeywell entry in HA brands
+├── brand/             Integration icon, taken from the honeywell entry in HA brands
 ├── device/            Device library: depends on modbus_connection only, never on HA
 │   ├── const.py       Enums and the value ranges the spec allows
 │   ├── controller.py  Shared base: polling, writing, the running state
