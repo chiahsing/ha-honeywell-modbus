@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "連接 RS485 匯流排",
+        "menu_options": {
+          "serial": "本機 RS485 序列埠",
+          "rtu_over_tcp": "透明轉發 RTU 的網路橋接器"
+        }
+      },
+      "reconfigure": {
+        "title": "變更連線方式",
+        "menu_options": {
+          "serial": "本機 RS485 序列埠",
+          "rtu_over_tcp": "透明轉發 RTU 的網路橋接器"
+        }
+      },
+      "serial": {
+        "title": "序列埠",
+        "data": {
+          "device": "序列埠裝置",
+          "baudrate": "鮑率",
+          "parity": "同位元"
+        },
+        "data_description": {
+          "device": "例如 /dev/ttyUSB0 或 /dev/ttyS0。USB 轉換器可以用重新插拔也不會變的 /dev/serial/by-id 路徑。"
+        }
+      },
+      "rtu_over_tcp": {
+        "title": "RTU over TCP 橋接器",
+        "data": {
+          "host": "主機",
+          "port": "連接埠"
+        },
+        "data_description": {
+          "host": "橋接器的位址。",
+          "port": "橋接器監聽的連接埠。"
+        }
+      },
+      "device": {
+        "title": "控制器",
+        "data": {
+          "model": "型號",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "unit_id": "控制器的 RS485 位址（H46D1215 參數 M7，H46D1217U 參數 M16）。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "控制器沒有回應，請檢查連線、Unit ID 與型號。",
+      "connection_in_use": "這條匯流排已經用不同的連線參數開啟。"
+    },
+    "abort": {
+      "already_configured": "這台控制器已經設定過了。",
+      "reconfigure_successful": "連線已更新。"
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "h46d1215": "H46D1215/U 濕度控制器（除濕機）",
+        "h46d1217u": "H46D1217U PM2.5 & CO2 控制器（空氣清淨機）"
+      }
+    },
+    "parity": {
+      "options": {
+        "N": "無",
+        "E": "偶同位",
+        "O": "奇同位"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filter_hours": {
+        "name": "濾網累積運轉時間"
+      },
+      "co2_filter_hours": {
+        "name": "CO2 繼電器累積運轉時間"
+      },
+      "pm25_filter_hours": {
+        "name": "PM2.5 繼電器累積運轉時間"
+      },
+      "purifier_activity": {
+        "name": "風速",
+        "state": {
+          "off": "關閉",
+          "idle": "待機",
+          "low": "低速",
+          "high": "高速"
+        }
+      },
+      "unit_id": {
+        "name": "RS485 位址"
+      },
+      "baudrate": {
+        "name": "鮑率"
+      },
+      "parity": {
+        "name": "同位元",
+        "state": {
+          "none": "無",
+          "even": "偶同位",
+          "odd": "奇同位"
+        }
+      }
+    },
+    "number": {
+      "auto_off_hours": {
+        "name": "預約關機"
+      },
+      "pm25_setpoint": {
+        "name": "PM2.5 設定值"
+      },
+      "co2_setpoint": {
+        "name": "CO2 設定值"
+      },
+      "humidity_offset": {
+        "name": "濕度偏移"
+      },
+      "hysteresis": {
+        "name": "遲滯"
+      },
+      "filter_hours_limit": {
+        "name": "濾網累積運轉時間上限"
+      },
+      "co2_offset": {
+        "name": "CO2 偏移"
+      },
+      "co2_hysteresis": {
+        "name": "CO2 遲滯"
+      },
+      "co2_alarm": {
+        "name": "CO2 警示值"
+      },
+      "pm25_offset": {
+        "name": "PM2.5 偏移"
+      },
+      "pm25_hysteresis": {
+        "name": "PM2.5 遲滯"
+      },
+      "pm25_alarm": {
+        "name": "PM2.5 警示值"
+      },
+      "backlight_minutes": {
+        "name": "背光時間"
+      },
+      "co2_filter_alarm_hours": {
+        "name": "CO2 濾網警示時數"
+      },
+      "pm25_filter_alarm_hours": {
+        "name": "PM2.5 濾網警示時數"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "模式",
+        "state": {
+          "dehumidify": "除濕",
+          "humidify": "加濕"
+        }
+      },
+      "standby_mode": {
+        "name": "低於設定值時",
+        "state": {
+          "standby": "待機",
+          "low_speed": "低速運轉"
+        }
+      },
+      "relay4_mode": {
+        "name": "繼電器 4 功能",
+        "state": {
+          "pm25_high_speed": "PM2.5 高速",
+          "follow_power": "開關機連動",
+          "follow_out1_to_out3": "OUT1-3 連動",
+          "follow_out1_to_out2": "OUT1-2 連動",
+          "follow_out3": "OUT3 連動",
+          "follow_alarm": "警報連動"
+        }
+      },
+      "power_on_state": {
+        "name": "送電後狀態",
+        "state": {
+          "off": "維持關機",
+          "restore": "恢復斷電前狀態"
+        }
+      },
+      "startup_page": {
+        "name": "開機後頁面",
+        "state": {
+          "normal": "正常頁面",
+          "last": "上次最後頁面"
+        }
+      },
+      "display_page": {
+        "name": "螢幕顯示",
+        "state": {
+          "co2_and_pm25": "CO2 和 PM2.5",
+          "co2_and_setpoint": "CO2 和設定值",
+          "pm25_and_setpoint": "PM2.5 和設定值"
+        }
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "重置濾網累積時間"
+      },
+      "co2_filter_reset": {
+        "name": "重置 CO2 繼電器累積時間"
+      },
+      "pm25_filter_reset": {
+        "name": "重置 PM2.5 繼電器累積時間"
+      }
+    },
+    "switch": {
+      "beep": {
+        "name": "觸控聲音"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "無法讀取控制器：{error}"
+    },
+    "write_failed": {
+      "message": "無法寫入控制器：{error}"
+    },
+    "connection_in_use": {
+      "message": "這條匯流排已經用不同的連線參數開啟：{error}"
+    },
+    "invalid_value": {
+      "message": "數值不在允許範圍內：{error}"
+    }
+  }
+}

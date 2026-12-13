@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Run the simulated RS485 bus on 127.0.0.1:8899 (RTU over TCP, as a
+# transparent network bridge serves it). Pass --serial to also expose it as a
+# local serial port.
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+export PYTHONPATH="$PWD"
+
+serial_link=""
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    --serial) serial_link="/tmp/ttyHONEYWELL" ;;
+    *) args+=("$arg") ;;
+  esac
+done
+
+if [[ -n "$serial_link" ]]; then
+  .venv/bin/python -m tests.simulator "${args[@]}" &
+  sim_pid=$!
+  trap 'kill "$sim_pid" 2>/dev/null' EXIT
+  sleep 1
+  echo "serial port: $serial_link"
+  socat "pty,raw,echo=0,link=$serial_link" tcp:127.0.0.1:8899
+else
+  exec .venv/bin/python -m tests.simulator "${args[@]}"
+fi

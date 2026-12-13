@@ -1,0 +1,12 @@
+# Development instance: tests/scripts/develop runs Home Assistant with this config and
+# the repository's custom_components/ on its path.
+# Only what the integration needs, so the dev instance starts quickly.
+config:
+frontend:
+history:
+
+logger:
+  default: info
+  logs:
+    custom_components.honeywell_modbus: debug
+    modbus_connection: debug

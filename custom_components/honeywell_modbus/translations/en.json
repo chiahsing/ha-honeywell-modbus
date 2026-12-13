@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the RS485 bus",
+        "menu_options": {
+          "serial": "Local RS485 serial port",
+          "rtu_over_tcp": "Network bridge passing RTU through"
+        }
+      },
+      "reconfigure": {
+        "title": "Change how the controller is reached",
+        "menu_options": {
+          "serial": "Local RS485 serial port",
+          "rtu_over_tcp": "Network bridge passing RTU through"
+        }
+      },
+      "serial": {
+        "title": "Serial port",
+        "data": {
+          "device": "Serial device",
+          "baudrate": "Baud rate",
+          "parity": "Parity"
+        },
+        "data_description": {
+          "device": "For example /dev/ttyUSB0 or /dev/ttyS0. For a USB adapter, a /dev/serial/by-id path survives replugging."
+        }
+      },
+      "rtu_over_tcp": {
+        "title": "RTU over TCP bridge",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The bridge's address.",
+          "port": "The bridge's listening port."
+        }
+      },
+      "device": {
+        "title": "Controller",
+        "data": {
+          "model": "Model",
+          "unit_id": "Unit id"
+        },
+        "data_description": {
+          "unit_id": "The controller's RS485 address (parameter M7 on the H46D1215, M16 on the H46D1217U)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The controller did not answer. Check the link, the unit id and the model.",
+      "connection_in_use": "This bus is already open with different line settings."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "h46d1215": "H46D1215/U humidity controller (dehumidifier)",
+        "h46d1217u": "H46D1217U PM2.5 & CO2 controller (air purifier)"
+      }
+    },
+    "parity": {
+      "options": {
+        "N": "None",
+        "E": "Even",
+        "O": "Odd"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filter_hours": {
+        "name": "Filter run time"
+      },
+      "co2_filter_hours": {
+        "name": "CO2 relay run time"
+      },
+      "pm25_filter_hours": {
+        "name": "PM2.5 relay run time"
+      },
+      "purifier_activity": {
+        "name": "Fan speed",
+        "state": {
+          "off": "Off",
+          "idle": "Idle",
+          "low": "Low",
+          "high": "High"
+        }
+      },
+      "unit_id": {
+        "name": "RS485 address"
+      },
+      "baudrate": {
+        "name": "Baud rate"
+      },
+      "parity": {
+        "name": "Parity",
+        "state": {
+          "none": "None",
+          "even": "Even",
+          "odd": "Odd"
+        }
+      }
+    },
+    "number": {
+      "auto_off_hours": {
+        "name": "Auto off timer"
+      },
+      "pm25_setpoint": {
+        "name": "PM2.5 set point"
+      },
+      "co2_setpoint": {
+        "name": "CO2 set point"
+      },
+      "humidity_offset": {
+        "name": "Humidity offset"
+      },
+      "hysteresis": {
+        "name": "Hysteresis"
+      },
+      "filter_hours_limit": {
+        "name": "Filter run time limit"
+      },
+      "co2_offset": {
+        "name": "CO2 offset"
+      },
+      "co2_hysteresis": {
+        "name": "CO2 hysteresis"
+      },
+      "co2_alarm": {
+        "name": "CO2 alarm level"
+      },
+      "pm25_offset": {
+        "name": "PM2.5 offset"
+      },
+      "pm25_hysteresis": {
+        "name": "PM2.5 hysteresis"
+      },
+      "pm25_alarm": {
+        "name": "PM2.5 alarm level"
+      },
+      "backlight_minutes": {
+        "name": "Backlight time"
+      },
+      "co2_filter_alarm_hours": {
+        "name": "CO2 filter alarm"
+      },
+      "pm25_filter_alarm_hours": {
+        "name": "PM2.5 filter alarm"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "dehumidify": "Dehumidify",
+          "humidify": "Humidify"
+        }
+      },
+      "standby_mode": {
+        "name": "Below set points",
+        "state": {
+          "standby": "Stand by",
+          "low_speed": "Run at low speed"
+        }
+      },
+      "relay4_mode": {
+        "name": "Relay 4 function",
+        "state": {
+          "pm25_high_speed": "PM2.5 high speed",
+          "follow_power": "Follow power",
+          "follow_out1_to_out3": "Follow OUT1-OUT3",
+          "follow_out1_to_out2": "Follow OUT1-OUT2",
+          "follow_out3": "Follow OUT3",
+          "follow_alarm": "Follow alarm"
+        }
+      },
+      "power_on_state": {
+        "name": "After power returns",
+        "state": {
+          "off": "Stay off",
+          "restore": "Restore previous state"
+        }
+      },
+      "startup_page": {
+        "name": "Page after power-on",
+        "state": {
+          "normal": "Normal",
+          "last": "Last page shown"
+        }
+      },
+      "display_page": {
+        "name": "Screen shows",
+        "state": {
+          "co2_and_pm25": "CO2 and PM2.5",
+          "co2_and_setpoint": "CO2 and set point",
+          "pm25_and_setpoint": "PM2.5 and set point"
+        }
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Reset filter run time"
+      },
+      "co2_filter_reset": {
+        "name": "Reset CO2 relay run time"
+      },
+      "pm25_filter_reset": {
+        "name": "Reset PM2.5 relay run time"
+      }
+    },
+    "switch": {
+      "beep": {
+        "name": "Touch sound"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Could not read the controller: {error}"
+    },
+    "write_failed": {
+      "message": "Could not write to the controller: {error}"
+    },
+    "connection_in_use": {
+      "message": "The bus is already open with different line settings: {error}"
+    },
+    "invalid_value": {
+      "message": "The value is not allowed: {error}"
+    }
+  }
+}

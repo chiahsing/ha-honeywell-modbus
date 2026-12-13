@@ -1,0 +1,5 @@
+# Home Assistant (pinned by the harness), its test harness, the Modbus
+# backends Home Assistant's modbus integration uses, and the linter.
+pytest-homeassistant-custom-component
+modbus-connection[tmodbus,pymodbus]
+ruff

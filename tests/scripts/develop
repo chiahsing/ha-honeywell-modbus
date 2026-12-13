@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Run a development Home Assistant on http://localhost:8123 against this
+# checkout. Start the simulator first (tests/scripts/simulate) and add the
+# integration as an "RTU over TCP" bridge at 127.0.0.1:8899.
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+root="$PWD"
+
+# Home Assistant loads custom integrations from <config>/custom_components.
+ln -sfn "$root/custom_components" "$root/tests/config/custom_components"
+
+exec "$root/.venv/bin/hass" --config "$root/tests/config" --debug "$@"
