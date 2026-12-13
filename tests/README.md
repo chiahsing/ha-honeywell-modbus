@@ -19,6 +19,7 @@ tests/
 ├── device/            Library unit tests (modbus_connection's mock unit)
 ├── config/            Config of the dev HA instance tests/scripts/develop runs
 ├── ha/                HA integration tests (pytest-homeassistant-custom-component)
+├── requirements_dev.txt  Packages tests/scripts/setup installs into .venv
 ├── scripts/           setup (.venv), develop (dev HA instance), simulate (simulated bus)
 └── simulator/         RTU over TCP simulator (behaves per the spec) and the end-to-end
                        tests run against it: a real socket + tmodbus + HA's shared connection
